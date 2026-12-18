@@ -51,8 +51,49 @@ function App() {
     }
   }, [theme])
 
+  useEffect(() => {
+    let frameId
+
+    const updateScrollBackground = () => {
+      frameId = undefined
+      const scrollableHeight = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1,
+      )
+      const progress = Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+      document.documentElement.style.setProperty('--scroll-progress', progress)
+      document.documentElement.style.setProperty(
+        '--scroll-shift-x',
+        `${Math.round(progress * 90)}px`,
+      )
+      document.documentElement.style.setProperty(
+        '--scroll-shift-y',
+        `${Math.round(progress * -180)}px`,
+      )
+    }
+
+    const handleScroll = () => {
+      if (frameId === undefined) {
+        frameId = window.requestAnimationFrame(updateScrollBackground)
+      }
+    }
+
+    updateScrollBackground()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+      if (frameId !== undefined) {
+        window.cancelAnimationFrame(frameId)
+      }
+    }
+  }, [])
+
   return (
     <>
+      <div className="scroll-background" aria-hidden="true" />
       <a className="skip-link" href="#main">
         {content.skipToContent}
       </a>

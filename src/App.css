@@ -12,6 +12,9 @@
   --waitlist-bg: #342f2b;
   --waitlist-text: #ffffff;
   --waitlist-soft: #f6e9e2;
+  --scroll-progress: 0;
+  --scroll-shift-x: 0px;
+  --scroll-shift-y: 0px;
   --font-sans: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
@@ -41,6 +44,7 @@
 }
 
 body {
+  position: relative;
   background: var(--cream);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -49,6 +53,51 @@ body {
 
 a {
   color: inherit;
+}
+
+.scroll-background {
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 20%, var(--primary-soft) 0 8%, transparent 28%),
+    radial-gradient(circle at 82% 70%, var(--primary-soft) 0 7%, transparent 24%),
+    linear-gradient(145deg, var(--cream) 0%, var(--white) 100%);
+  transform: translate3d(var(--scroll-shift-x), var(--scroll-shift-y), 0);
+  transition: background 240ms ease;
+  will-change: transform;
+}
+
+.scroll-background::before,
+.scroll-background::after {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.055;
+  filter: blur(8px);
+}
+
+.scroll-background::before {
+  left: 8%;
+  top: 18%;
+  transform: translate3d(var(--scroll-shift-x), var(--scroll-shift-y), 0);
+}
+
+.scroll-background::after {
+  right: 5%;
+  bottom: 8%;
+  transform: translate3d(var(--scroll-shift-x), var(--scroll-shift-y), 0);
+}
+
+#root,
+main {
+  position: relative;
+  z-index: 1;
 }
 
 .skip-link {
@@ -168,7 +217,7 @@ a {
 .hero-section {
   min-height: 670px;
   padding-top: 72px;
-  background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+  background: transparent;
   overflow: hidden;
 }
 
@@ -332,7 +381,7 @@ a {
 }
 
 .challenges {
-  background: var(--white);
+  background: transparent;
 }
 
 .challenge-grid {
@@ -383,7 +432,7 @@ a {
 }
 
 .solutions {
-  background: var(--cream);
+  background: transparent;
 }
 
 .section-heading {
@@ -443,7 +492,7 @@ a {
 }
 
 .flow {
-  background: var(--white);
+  background: transparent;
 }
 
 .flow-list {
@@ -487,7 +536,7 @@ a {
 }
 
 .faq {
-  background: var(--cream);
+  background: transparent;
 }
 
 .faq-list {
@@ -628,6 +677,14 @@ footer {
   display: flex;
   align-items: center;
   font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-background,
+  .scroll-background::before,
+  .scroll-background::after {
+    transform: none;
+  }
 }
 
 @media (max-width: 900px) {
